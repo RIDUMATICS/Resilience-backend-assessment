@@ -1,5 +1,6 @@
 const validator = require('@app-core/validator');
 const { ERROR_CODE, throwAppError } = require('@app-core/errors');
+const { appLogger } = require('@app-core/logger');
 
 const serializeCard = require('@app/services/creator-card/serialize-card');
 const { CreatorCardMessages } = require('@app/messages');
@@ -123,9 +124,14 @@ async function createCreatorCard(data, _options = {}) {
     validatedData.slug = await generateAutoSlug(validatedData.title);
   }
 
-  const card = await CreatorCardRepository.create(validatedData);
+  try {
+    const card = await CreatorCardRepository.create(validatedData);
 
-  return serializeCard(card, { includeAccessCode: true });
+    return serializeCard(card, { includeAccessCode: true });
+  } catch (error) {
+    appLogger.errorX(error, 'create-creator-card-error');
+    throw error;
+  }
 }
 
 module.exports = createCreatorCard;

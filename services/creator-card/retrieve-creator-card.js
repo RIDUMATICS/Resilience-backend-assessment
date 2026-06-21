@@ -1,5 +1,6 @@
 const validator = require('@app-core/validator');
 const { ERROR_CODE, throwAppError } = require('@app-core/errors');
+const { appLogger } = require('@app-core/logger');
 const { CreatorCardMessages } = require('@app/messages');
 const CreatorCardRepository = require('@app/repository/creator-card');
 const serializeCard = require('./serialize-card');
@@ -41,8 +42,14 @@ async function retrieveCreatorCard(data, _options = {}) {
     });
   }
 
-  // Use findOne helper since findBySlug doesn't exist on Repository Factory
-  const creatorCard = await CreatorCardRepository.findOne({ query: { slug } });
+  let creatorCard;
+  try {
+    // Use findOne helper since findBySlug doesn't exist on Repository Factory
+    creatorCard = await CreatorCardRepository.findOne({ query: { slug } });
+  } catch (error) {
+    appLogger.errorX(error, 'retrieve-creator-card-error');
+    throw error;
+  }
 
   if (!creatorCard) {
     throwAppError(CreatorCardMessages.CARD_NOT_FOUND, ERROR_CODE.NOTFOUND, {
