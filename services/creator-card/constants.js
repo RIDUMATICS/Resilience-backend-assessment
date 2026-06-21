@@ -1,0 +1,37 @@
+const CUSTOM_ERROR_CODE = {
+  INVALID_SLUG: 'SL01',
+  SLUG_TAKEN: 'SL02',
+  ACCESS_CODE_NOT_ALLOWED: 'AC05',
+  ACCESS_CODE_REQUIRED: 'AC01',
+  CARD_NOT_FOUND: 'NF01',
+  CARD_IS_DRAFT: 'NF02',
+  CARD_IS_PRIVATE: 'AC03',
+  INVALID_ACCESS_CODE: 'AC04',
+  INVALID_LINK_URL: 'LU02',
+  INVALID_RATES: 'SR01',
+  INVALID_RATE_AMOUNT: 'SR02',
+};
+
+const ACCESS_TYPES = {
+  PUBLIC: 'public',
+  PRIVATE: 'private',
+};
+
+const STATUSES = {
+  DRAFT: 'draft',
+  PUBLISHED: 'published',
+};
+
+const CURRENCIES = {
+  NGN: 'NGN',
+  USD: 'USD',
+  GBP: 'GBP',
+  GHS: 'GHS',
+};
+
+module.exports = {
+  CUSTOM_ERROR_CODE,
+  ACCESS_TYPES,
+  STATUSES,
+  CURRENCIES,
+};

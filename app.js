@@ -2,6 +2,29 @@
 /* eslint-disable import/no-dynamic-require */
 if (!process.env.__ALREADY_BOOTSTRAPPED_ENVS) require('dotenv').config();
 
+const express = require('express');
+
+const originalJson = express.response.json;
+
+/**
+ * Overwrite the json method to remove the code from the data object
+ */
+express.response.json = function (obj) {
+  let responseObj = obj;
+  if (obj?.status === 'error' && obj?.data?.code) {
+    const { data, ...rest } = obj;
+    responseObj = {
+      ...rest,
+      code: data.code,
+    };
+    if (Object.keys(data).length > 1) {
+      const { code, ...remainingData } = data;
+      responseObj.data = remainingData;
+    }
+  }
+  return originalJson.call(this, responseObj);
+};
+
 const fs = require('fs');
 const { createServer } = require('@app-core/server');
 const { createConnection } = require('@app-core/mongoose');
@@ -24,6 +47,9 @@ const server = createServer({
 const ENDPOINT_CONFIGS = [
   {
     path: './endpoints/onboarding/',
+  },
+  {
+    path: './endpoints/creator-cards/',
   },
 ];
 
